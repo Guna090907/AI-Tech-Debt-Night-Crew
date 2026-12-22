@@ -1,0 +1,46 @@
+{
+  "name": "ai-tech-debt-night-crew",
+  "version": "1.0.0",
+  "description": "Autonomous multi-agent overnight technical debt detection, analysis, fixing, review, and reporting system powered by Omega, Tirion, SonarQube Cloud, and GitHub.",
+  "main": "dist/index.js",
+  "bin": {
+    "night-crew": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "tsx src/index.ts",
+    "run:once": "tsx src/index.ts run",
+    "resume": "tsx src/index.ts resume",
+    "schedule": "tsx src/index.ts schedule",
+    "dashboard": "tsx src/index.ts dashboard",
+    "test": "tsx --test tests/*.test.ts",
+    "test:dist": "npm run build && node --test dist-tests/*.test.js",
+    "clean": "node -e \"import('node:fs').then(fs => { fs.rmSync('dist', { recursive: true, force: true }); })\""
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "keywords": [
+    "ai-agents",
+    "omega",
+    "tirion",
+    "sonarqube",
+    "tech-debt",
+    "hackathon"
+  ],
+  "author": "AI Tech Debt Night Crew",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@future-agi/omega-core": "^1.9.0",
+    "@future-agi/omega-memory": "^1.9.0",
+    "@future-agi/omega-sdk": "^1.9.0",
+    "dotenv": "^18.0.10"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}
